@@ -1,0 +1,14 @@
+{
+    "type": "module",
+    "scripts": {
+        "build": "bun build index.ts --target=node > dist/mirrei-agent.mjs",
+        "dev": "bun run index.ts"
+    },
+    "dependencies": {
+        "discord.js": "^14.16.3",
+        "node-schedule": "^2.1.1"
+    },
+    "devDependencies": {
+        "@types/node-schedule": "^2.1.7"
+    }
+}
