@@ -1,4 +1,6 @@
 {
+    "license": "UNLICENSED",
+    "private": true,
     "type": "module",
     "scripts": {
         "build": "bun build index.ts --target=node > dist/mirrei-agent.mjs",
