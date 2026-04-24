@@ -25,11 +25,15 @@ const client = new Client({
         GatewayIntentBits.GuildMessages,
         GatewayIntentBits.GuildMessageTyping,
         GatewayIntentBits.GuildVoiceStates,
+        GatewayIntentBits.GuildMessageReactions,
         GatewayIntentBits.DirectMessages,
         GatewayIntentBits.DirectMessageTyping,
+        GatewayIntentBits.DirectMessageReactions,
     ],
     partials: [
         Partials.Channel,
+        Partials.Message,
+        Partials.Reaction,
     ]
 });
 client.once("ready", client => console.log(`Logged in as ${client.user.username}`));

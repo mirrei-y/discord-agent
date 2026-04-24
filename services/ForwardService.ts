@@ -301,4 +301,18 @@ export default async function ForwardService(client: Client, options: MessageFor
         }
     });
 
+    client.on(Events.MessageReactionAdd, async (reaction, user) => {
+        // NOTE: 投稿者がこの Bot でないか確認する
+        if (user.id === client.user?.id) return;
+
+        if (shouldForwardToPortal(reaction.message.channel)) {
+            // NOTE: ポータルに転送する
+
+            // NOTE: 2026/04/24 めっちゃ突貫工事！
+            const userOrChannelId = reaction.message.channel instanceof DMChannel ? user.id : reaction.message.channel.id;
+            const threads = reaction.message.channel.isDMBased() ? dmThreads : serverThreads;
+            const thread = await threads.getThread(userOrChannelId);
+            thread?.send(`-# :information_source: ${getUserName(user)} がリアクション ${reaction.emoji.toString()} を追加しました。`).catch(() => {});
+        }
+    });
 }
