@@ -1,4 +1,4 @@
-import { BaseChannel, Channel, Client, DMChannel, Events, Guild, GuildChannel, InteractionReplyOptions, Message, MessageEditOptions, MessagePayloadOption, ReactionUserManager, SendableChannels, Snowflake, TextChannel, ThreadChannel, User, UserResolvable, Webhook } from "discord.js";
+import { BaseChannel, Channel, Client, DMChannel, Events, Guild, GuildChannel, InteractionReplyOptions, Message, MessageEditOptions, MessageFlags, MessagePayloadOption, ReactionUserManager, SendableChannels, Snowflake, TextChannel, ThreadChannel, User, UserResolvable, Webhook } from "discord.js";
 import { Threads } from "../utils/Threads.js";
 import { getChannelNameForProxy, getUserName } from "../utils/Name.js";
 
@@ -312,7 +312,10 @@ export default async function ForwardService(client: Client, options: MessageFor
             const userOrChannelId = reaction.message.channel instanceof DMChannel ? user.id : reaction.message.channel.id;
             const threads = reaction.message.channel.isDMBased() ? dmThreads : serverThreads;
             const thread = await threads.getThread(userOrChannelId);
-            thread?.send(`-# :information_source: ${getUserName(user)} がリアクション ${reaction.emoji.toString()} を追加しました。`).catch(() => {});
+            thread?.send({
+                content: `-# :information_source: ${getUserName(user)} がリアクション ${reaction.emoji.toString()} を追加しました。`,
+                flags: MessageFlags.SuppressNotifications,
+            }).catch(() => {});
         }
     });
 }
